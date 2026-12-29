@@ -1,0 +1,12 @@
+﻿.env
+.env.*
+*.duckdb
+*.db
+*.sqlite
+data/
+output/
+mlruns/
+records/
+drafts/
+originals/
+*.log
