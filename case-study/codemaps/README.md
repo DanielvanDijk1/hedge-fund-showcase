@@ -1,5 +1,7 @@
 # Code maps
 
+- [00. Big picture](00-big-picture.md) — A quick end-to-end view of the system and its safeguards.
+
 These maps show how the project's research and paper-trading components fit together.
 Backtests are hypothetical research; broker operations are paper only.
 

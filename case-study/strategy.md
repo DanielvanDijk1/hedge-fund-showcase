@@ -55,7 +55,40 @@ S&P 500 ETF (SPY).
 
 ## Results
 
-[ADD RESULT FROM MY BACKTEST]
+The full-history baseline used fixed 12-1 momentum settings (top five, equal
+weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an SPY
+total-return proxy. These are hypothetical research simulations.
+
+| Metric | Strategy | Benchmark |
+|---|---:|---:|
+| Annualised return | 23.19% | 12.28% |
+| Annualised volatility | 22.52% | 15.44% |
+| Sharpe ratio (rf = 0%) | 1.04 | 0.83 |
+| Max drawdown | -32.16% | -32.24% |
+| Total return | 3194.52% | 596.64% |
+
+The strategy had higher return and Sharpe than the benchmark, a similar
+maximum drawdown, and higher volatility. Portfolio total turnover was 62.57
+and average turnover was 0.01; total cost was 0.06 in the units logged by
+MLflow. The cost model applies 5 bps commission plus 5 bps slippage to
+rebalance turnover.
+
+**Parameter sweep and walk-forward.** The baseline parameters were fixed in
+advance. A separate in-sample sweep tested 80 combinations of lookback,
+skip and holding count over 2010–2020; candidate Sharpe ratios ranged roughly
+from 1.0 to 1.24, and the best combination is not presented as the strategy's
+performance. The out-of-sample check used 12 annual folds, from 2015 through
+2026 (a partial year ending 2026-10-08): each fold selected among the same 80
+candidates using an expanding training window from 2010-01-04, then evaluated
+on the next unseen year. Selected parameters changed between folds (for
+example, lookback from 126 to 379 days and top five count from 3 to 5),
+suggesting the parameters are not stable.
+
+![Baseline equity curve](../assets/equity_curve.png)
+
+![Baseline drawdown](../assets/drawdown.png)
+
+Please read [Limitations](#limitations) before interpreting these numbers.
 
 
 ## Limitations
@@ -68,9 +101,6 @@ Please read these before reading any results.
 - **Survivorship bias.** The universe is today's list of symbols, not the
   historical membership of an index. Companies that failed or were removed are
   not included, which flatters results.
-- **Zero transaction costs.** The baseline assumes no commissions, spreads or
-  market impact. Real trading costs would reduce returns, and a monthly full
-  rebalance of five positions generates meaningful turnover.
 - **No cash buffer.** The baseline is always fully invested with no rebalance
   band, so every month-end change in the ranking produces trades.
 - **Paper trading only.** Execution has only been exercised against a broker's
