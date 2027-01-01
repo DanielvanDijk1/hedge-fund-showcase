@@ -1,7 +1,5 @@
 # Architecture
 
-*DRAFT — personal project page*
-
 The tool is a pipeline of six stages. Each stage reads the output of the one
 before it and writes its own artefacts, so a run can be inspected afterwards.
 Stages are started by hand; nothing runs on a schedule and nothing submits
@@ -19,8 +17,7 @@ flowchart LR
 
 ## 1. Data
 
-Daily prices for a small, fixed development universe of US large-cap stocks and
-ETFs are downloaded from a public market-data source and saved in their raw
+Daily prices for a small, fixed development universe of US large-cap stocks are downloaded from a public market-data source and saved in their raw
 form. They are then reshaped into one row per symbol per day and run through a
 set of quality checks (required columns, duplicates, sensible open/high/low/close
 relationships, missing closes). Only a dataset whose latest validation run

@@ -3,7 +3,7 @@
 ## What it is
 
 This is a personal quant investments tool I built in my own time. It takes daily
-price data for a small set of US stocks and ETFs, runs a simple momentum
+price data for a small set of US stocks, runs a simple momentum
 strategy through a backtest, and then rehearses that strategy in a
 paper-trading account with simulated orders. In the first prototype, it is paper-trading only and it does not manage money for anyone else. It is a personal learning and
 research project.

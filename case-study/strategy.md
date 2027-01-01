@@ -1,7 +1,5 @@
 # Strategy: momentum v1
 
-*DRAFT — personal project page*
-
 This page describes the single strategy currently implemented. It is a
 deliberately simple baseline chosen to test the infrastructure, not an attempt
 at a finished investment product. This is a personal learning and research
@@ -12,7 +10,7 @@ paper-trading account.
 
 Cross-sectional momentum: assets that have done well over the past year tend,
 on average, to keep doing relatively well over the next month. The strategy
-ranks a small universe of US stocks and ETFs on that signal once a month and
+ranks a small universe of US stocks on that signal once a month and
 holds the leaders.
 
 ## Signal
@@ -51,12 +49,12 @@ holds the leaders.
 ## Benchmark
 
 A total-return proxy for the S&P 500, using the adjusted close of a broad
-S&P 500 ETF (SPY).
+S&P 500 ETF (^GSPC).
 
 ## Results
 
 The full-history baseline used fixed 12-1 momentum settings (top five, equal
-weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an SPY
+weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an ^GSPC
 total-return proxy. These are hypothetical research simulations.
 
 | Metric | Strategy | Benchmark |
@@ -81,7 +79,7 @@ performance. The out-of-sample check used 12 annual folds, from 2015 through
 2026 (a partial year ending 2026-10-08): each fold selected among the same 80
 candidates using an expanding training window from 2010-01-04, then evaluated
 on the next unseen year. Selected parameters changed between folds (for
-example, lookback from 126 to 379 days and top five count from 3 to 5),
+example, lookback from 126 to 378 days and holding count (top_n) from 3 to 5),
 suggesting the parameters are not stable.
 
 ![Baseline equity curve](../assets/equity_curve.png)
@@ -96,7 +94,7 @@ Please read [Limitations](#limitations) before interpreting these numbers.
 Please read these before reading any results.
 
 - **Small development universe.** The strategy currently runs on a fixed list
-  of ten large US stocks and ETFs. This is an infrastructure test, not a
+  of ten large US stocks. This is an infrastructure test, not a
   representative investable universe.
 - **Survivorship bias.** The universe is today's list of symbols, not the
   historical membership of an index. Companies that failed or were removed are
