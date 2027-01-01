@@ -2,7 +2,7 @@
 
 A personal learning project: a systematic momentum strategy, built from data ingestion through backtesting to paper trading and monitoring. Paper trading only. Not financial advice.
 
-![Strategy vs benchmark](assets/images/mlflow/baseline/mlflow_baseline_equity_curve.png)\
+![Strategy vs benchmark](assets/Artifacts/Baseline/Redacted/equity_curve.png)\
 *Baseline strategy and benchmark equity curves.*
 
 ## Read the case study

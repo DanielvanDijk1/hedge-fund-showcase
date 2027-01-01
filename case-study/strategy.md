@@ -48,14 +48,14 @@ holds the leaders.
 
 ## Benchmark
 
-A total-return proxy for the S&P 500, using the adjusted close of a broad
-S&P 500 ETF (^GSPC).
+A total-return proxy for the S&P 500, using the adjusted close of the
+S&P 500 price index (^GSPC).
 
 ## Results
 
 The full-history baseline used fixed 12-1 momentum settings (top five, equal
-weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an ^GSPC
-total-return proxy. These are hypothetical research simulations.
+weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an
+S&P500 price index (^GSPC). These are hypothetical research simulations.
 
 | Metric | Strategy | Benchmark |
 |---|---:|---:|
@@ -65,11 +65,11 @@ total-return proxy. These are hypothetical research simulations.
 | Max drawdown | -32.16% | -32.24% |
 | Total return | 3194.52% | 596.64% |
 
-![Baseline equity curve](../assets/images/mlflow/baseline/mlflow_baseline_equity_curve.png)\
-*Baseline strategy and benchmark equity curves.*
+![Baseline equity curve](../assets/Artifacts/Baseline/Redacted/equity_curve.png)\
+*Baseline strategy equity curves.*
 
-![Baseline drawdown](../assets/images/mlflow/baseline/mlflow_baseline_drawdown.png)\
-*Baseline strategy and benchmark drawdowns.*
+![Baseline drawdown](../assets/Artifacts/Baseline/Redacted/drawdown.png)\
+*Baseline strategy drawdowns.*
 
 ![Baseline MLflow run overview](../assets/images/mlflow/baseline/mlflow_baseline_overview_1.png)\
 *Source: MLflow run.*
@@ -79,6 +79,38 @@ maximum drawdown, and higher volatility. Portfolio total turnover was 62.57
 and average turnover was 0.01; total cost was 0.06 in the units logged by
 MLflow. The cost model applies 5 bps commission plus 5 bps slippage to
 rebalance turnover.
+
+<!-- ARTIFACT:weight_changes:start -->
+
+First 15 of 114 rows of weight changes. These are changes in target weights (as fractions of the portfolio), not executed trades.
+
+| date | AAPL | MSFT | NVDA | AMZN | GOOGL | META | JPM | XOM | JNJ | UNH | turnover | cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2011-02-01 | 0.20 | 0.00 | 0.00 | 0.20 | 0.20 | 0.00 | 0.00 | 0.20 | 0.00 | 0.20 | 1.00 | 0.00 |
+| 2011-03-01 | 0.00 | 0.00 | 0.20 | 0.00 | -0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.41 | 0.00 |
+| 2011-12-01 | 0.00 | 0.00 | -0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.46 | 0.00 |
+| 2012-02-01 | 0.00 | 0.00 | 0.00 | -0.20 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.42 | 0.00 |
+| 2012-03-01 | 0.00 | 0.20 | 0.00 | 0.20 | -0.20 | 0.00 | 0.00 | -0.20 | 0.00 | 0.00 | 0.83 | 0.00 |
+| 2012-04-02 | 0.00 | 0.00 | 0.00 | -0.20 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.43 | 0.00 |
+| 2012-05-01 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | -0.20 | 0.00 | 0.42 | 0.00 |
+| 2012-08-01 | 0.00 | 0.00 | 0.00 | -0.20 | -0.20 | 0.00 | 0.00 | 0.20 | 0.20 | 0.00 | 0.87 | 0.00 |
+| 2012-09-04 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 | -0.20 | 0.00 | 0.41 | 0.00 |
+| 2012-10-01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | -0.20 | 0.43 | 0.00 |
+| 2012-11-01 | 0.00 | -0.20 | 0.00 | 0.20 | 0.00 | 0.00 | -0.20 | 0.00 | 0.00 | 0.20 | 0.85 | 0.00 |
+| 2012-12-03 | 0.00 | 0.00 | 0.00 | 0.00 | -0.20 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 | 0.43 | 0.00 |
+| 2013-01-02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -0.20 | 0.20 | 0.00 | 0.43 | 0.00 |
+| 2013-02-01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | -0.20 | 0.47 | 0.00 |
+| 2013-03-01 | -0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.41 | 0.00 |
+
+Full file: [weight_changes.csv](../assets/Artifacts/Baseline/Redacted/weight_changes.csv)
+
+<!-- ARTIFACT:weight_changes:end -->
+
+<!-- ARTIFACT:positions:start -->
+
+Daily positions for the baseline run. Full file: [positions.csv](../assets/Artifacts/Baseline/Redacted/positions.csv)
+
+<!-- ARTIFACT:positions:end -->
 
 **Parameter sweep and walk-forward.** The baseline parameters were fixed in
 advance. A separate in-sample sweep tested 80 combinations of lookback,
@@ -91,8 +123,32 @@ on the next unseen year. Selected parameters changed between folds (for
 example, lookback from 126 to 378 days and holding count (top_n) from 3 to 5),
 suggesting the parameters are not stable.
 
-![Parameter sweep Sharpe heatmap](../assets/images/mlflow/sweep/mlflow_sweep_sharpe_heatmap.png)\
+![Parameter sweep Sharpe heatmap](../assets/Artifacts/Sweep/Redacted/sharpe_by_parameter.png)\
 *Sharpe ratios across the parameter sweep.*
+
+![Parameter sweep drawdown heatmap](../assets/Artifacts/Sweep/Redacted/drawdown_by_parameter.png)\
+*Maximum drawdowns across the parameter sweep.*
+
+<!-- ARTIFACT:sweep_results:start -->
+
+The ten highest Sharpe ratios of 80 combinations are in-sample results (2010 to 2020), not out-of-sample performance.
+
+| lookback_days | skip_days | top_n | strategy_annualized_return_pct | strategy_sharpe_ratio | strategy_max_drawdown_pct | total_turnover | total_cost |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 126 | 10 | 7 | 25.20 | 1.24 | -29.57 | 34.13 | 0.03 |
+| 189 | 5 | 3 | 31.18 | 1.23 | -30.74 | 59.01 | 0.06 |
+| 126 | 21 | 7 | 25.10 | 1.22 | -31.92 | 35.03 | 0.04 |
+| 126 | 5 | 7 | 24.70 | 1.22 | -29.57 | 32.32 | 0.03 |
+| 126 | 10 | 3 | 31.18 | 1.22 | -30.90 | 68.85 | 0.07 |
+| 189 | 10 | 7 | 24.77 | 1.21 | -29.73 | 28.29 | 0.03 |
+| 189 | 5 | 7 | 24.56 | 1.21 | -29.73 | 27.21 | 0.03 |
+| 126 | 42 | 7 | 24.53 | 1.21 | -31.92 | 40.20 | 0.04 |
+| 189 | 21 | 7 | 24.69 | 1.21 | -32.05 | 30.54 | 0.03 |
+| 189 | 21 | 3 | 30.80 | 1.20 | -32.31 | 63.21 | 0.06 |
+
+Full file: [sweep_results.csv](../assets/Artifacts/Sweep/Redacted/sweep_results.csv)
+
+<!-- ARTIFACT:sweep_results:end -->
 
 ![Parameter sweep overview](../assets/images/mlflow/sweep/mlflow_sweep_overview.png)\
 *Parameter sweep overview in MLflow.*
@@ -100,20 +156,104 @@ suggesting the parameters are not stable.
 ![Walk-forward overview](../assets/images/mlflow/walkforward/mlflow_wf_overview.png)\
 *Walk-forward overview in MLflow.*
 
-![Walk-forward selected parameters](../assets/images/mlflow/walkforward/mlflow_wf_selected_params.png)\
-*Parameters selected across walk-forward folds.*
+<!-- ARTIFACT:selected_parameters:start -->
 
-![Walk-forward fold results 1](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_1.png)\
-*Walk-forward fold results, part 1.*
+The parameters selected in each fold appear in the *Selected parameters and training scores* table below. `selected_parameters.csv` repeats those values, so it is not shown as a separate table.
 
-![Walk-forward fold results 2](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_2.png)\
-*Walk-forward fold results, part 2.*
+Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/selected_parameters.csv)
 
-![Walk-forward fold results 3](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_3.png)\
-*Walk-forward fold results, part 3.*
+<!-- ARTIFACT:selected_parameters:end -->
 
-![Walk-forward fold results 4](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_4.png)\
-*Walk-forward fold results, part 4.*
+<!-- ARTIFACT:fold_results:start -->
+
+**Fold windows**
+
+| label | train_start | train_end | test_start | test_end |
+|---|---|---|---|---|
+| wf_2015 | 2010-01-04 | 2014-12-31 | 2015-01-01 | 2015-12-31 |
+| wf_2016 | 2010-01-04 | 2015-12-31 | 2016-01-01 | 2016-12-31 |
+| wf_2017 | 2010-01-04 | 2016-12-31 | 2017-01-01 | 2017-12-31 |
+| wf_2018 | 2010-01-04 | 2017-12-31 | 2018-01-01 | 2018-12-31 |
+| wf_2019 | 2010-01-04 | 2018-12-31 | 2019-01-01 | 2019-12-31 |
+| wf_2020 | 2010-01-04 | 2019-12-31 | 2020-01-01 | 2020-12-31 |
+| wf_2021 | 2010-01-04 | 2020-12-31 | 2021-01-01 | 2021-12-31 |
+| wf_2022 | 2010-01-04 | 2021-12-31 | 2022-01-01 | 2022-12-31 |
+| wf_2023 | 2010-01-04 | 2022-12-31 | 2023-01-01 | 2023-12-31 |
+| wf_2024 | 2010-01-04 | 2023-12-31 | 2024-01-01 | 2024-12-31 |
+| wf_2025 | 2010-01-04 | 2024-12-31 | 2025-01-01 | 2025-12-31 |
+| wf_2026 | 2010-01-04 | 2025-12-31 | 2026-01-01 | 2026-10-08 |
+
+**Selected parameters and training scores**
+
+| label | lookback_days | skip_days | top_n | train_score | train_sharpe_ratio | train_annualized_return_pct | train_max_drawdown_pct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wf_2015 | 189 | 21 | 5 | 21.67 | 1.50 | 28.70 | -9.51 |
+| wf_2016 | 252 | 10 | 3 | 23.06 | 1.46 | 37.20 | -17.44 |
+| wf_2017 | 252 | 5 | 3 | 26.17 | 1.65 | 43.20 | -23.38 |
+| wf_2018 | 378 | 42 | 3 | 28.84 | 1.81 | 47.23 | -21.80 |
+| wf_2019 | 126 | 10 | 3 | 21.84 | 1.39 | 36.73 | -24.96 |
+| wf_2020 | 126 | 10 | 3 | 22.41 | 1.44 | 36.91 | -24.96 |
+| wf_2021 | 189 | 5 | 3 | 22.82 | 1.41 | 41.21 | -30.74 |
+| wf_2022 | 126 | 10 | 3 | 23.88 | 1.47 | 42.95 | -30.90 |
+| wf_2023 | 126 | 10 | 3 | 20.60 | 1.30 | 36.43 | -30.90 |
+| wf_2024 | 126 | 10 | 3 | 22.81 | 1.41 | 40.88 | -30.90 |
+| wf_2025 | 126 | 10 | 3 | 23.49 | 1.44 | 42.39 | -30.90 |
+| wf_2026 | 126 | 10 | 3 | 22.49 | 1.39 | 40.49 | -30.90 |
+
+**Out-of-sample results**
+
+| label | test_strategy_total_return_pct | test_strategy_annualized_return_pct | test_strategy_annualized_volatility_pct | test_strategy_sharpe_ratio | test_strategy_max_drawdown_pct | test_benchmark_total_return_pct | test_benchmark_annualized_return_pct | test_benchmark_annualized_volatility_pct | test_benchmark_sharpe_ratio | test_benchmark_max_drawdown_pct |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wf_2015 | 28.45 | 28.65 | 24.03 | 1.16 | -16.75 | 0.08 | 0.08 | 14.53 | 0.08 | -12.09 |
+| wf_2016 | 58.56 | 59.42 | 23.61 | 2.07 | -20.12 | 10.47 | 10.60 | 11.81 | 0.90 | -10.05 |
+| wf_2017 | 55.40 | 56.41 | 19.32 | 2.39 | -6.00 | 19.43 | 19.74 | 5.92 | 3.04 | -2.74 |
+| wf_2018 | -3.88 | -3.90 | 34.21 | 0.06 | -35.92 | -6.89 | -6.93 | 16.60 | -0.35 | -19.53 |
+| wf_2019 | 39.07 | 39.35 | 17.97 | 1.93 | -14.04 | 29.80 | 30.01 | 10.89 | 2.45 | -6.80 |
+| wf_2020 | 66.23 | 66.52 | 42.75 | 1.40 | -30.90 | 15.06 | 15.11 | 24.98 | 0.68 | -32.24 |
+| wf_2021 | 38.35 | 38.88 | 22.81 | 1.54 | -10.13 | 26.84 | 27.20 | 11.69 | 2.09 | -4.97 |
+| wf_2022 | -6.11 | -6.18 | 24.40 | -0.14 | -17.83 | -19.86 | -20.07 | 22.35 | -0.88 | -26.73 |
+| wf_2023 | 87.01 | 88.72 | 29.03 | 2.32 | -11.05 | 24.12 | 24.52 | 12.77 | 1.77 | -9.98 |
+| wf_2024 | 61.16 | 61.42 | 29.49 | 1.77 | -21.48 | 24.75 | 24.85 | 12.12 | 1.89 | -8.73 |
+| wf_2025 | 21.69 | 21.84 | 28.06 | 0.84 | -30.14 | 16.86 | 16.98 | 19.12 | 0.92 | -19.25 |
+| wf_2026 | 6.59 | 8.71 | 17.42 | 0.57 | -13.78 | 13.09 | 17.47 | 11.76 | 1.43 | -8.66 |
+
+**Turnover and cost**
+
+| label | avg_daily_turnover | total_turnover | total_cost |
+|---|---:|---:|---:|
+| wf_2015 | 0.02 | 5.28 | 0.01 |
+| wf_2016 | 0.03 | 7.93 | 0.01 |
+| wf_2017 | 0.02 | 6.07 | 0.01 |
+| wf_2018 | 0.02 | 5.43 | 0.01 |
+| wf_2019 | 0.02 | 5.85 | 0.01 |
+| wf_2020 | 0.02 | 6.04 | 0.01 |
+| wf_2021 | 0.02 | 6.16 | 0.01 |
+| wf_2022 | 0.02 | 6.00 | 0.01 |
+| wf_2023 | 0.03 | 7.51 | 0.01 |
+| wf_2024 | 0.03 | 7.90 | 0.01 |
+| wf_2025 | 0.03 | 8.65 | 0.01 |
+| wf_2026 | 0.04 | 8.05 | 0.01 |
+
+The wf_2026 fold is a partial year, with a test window ending 2026-10-08.
+
+Full file: [fold_results.csv](../assets/Artifacts/Walkforward/Redacted/fold_results.csv)
+
+<!-- ARTIFACT:fold_results:end -->
+
+<!-- ARTIFACT:evaluation_returns:start -->
+
+Combined out-of-sample daily returns, 2015-01-02 to 2026-10-08 (2959 trading days; 252 days per year, risk-free rate 0%).
+
+| Series | annualized_return_pct | annualized_volatility_pct | sharpe_ratio | max_drawdown_pct |
+|---|---:|---:|---:|---:|
+| Strategy (net) | 35.60 | 27.15 | 1.26 | -35.92 |
+| Benchmark | 12.09 | 15.48 | 0.81 | -32.24 |
+
+The strategy's annualised test return beat the benchmark's in 11 of 12 folds (including the partial year).
+
+Full file: [evaluation_returns.csv](../assets/Artifacts/Walkforward/Redacted/evaluation_returns.csv)
+
+<!-- ARTIFACT:evaluation_returns:end -->
 
 Please read [Limitations](#limitations) before interpreting these numbers.
 
