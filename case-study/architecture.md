@@ -6,6 +6,9 @@ Stages are started by hand; nothing runs on a schedule and nothing submits
 orders automatically. This is a personal learning and research project with a
 paper-trading account only. Not financial advice.
 
+![Prefect flows overview](../assets/images/prefect/prefect_flows_overview.png)\
+*Prefect flows overview.*
+
 ```mermaid
 flowchart LR
   A["Market data"] --> B["Momentum signal"]

@@ -65,6 +65,15 @@ total-return proxy. These are hypothetical research simulations.
 | Max drawdown | -32.16% | -32.24% |
 | Total return | 3194.52% | 596.64% |
 
+![Baseline equity curve](../assets/images/mlflow/baseline/mlflow_baseline_equity_curve.png)\
+*Baseline strategy and benchmark equity curves.*
+
+![Baseline drawdown](../assets/images/mlflow/baseline/mlflow_baseline_drawdown.png)\
+*Baseline strategy and benchmark drawdowns.*
+
+![Baseline MLflow run overview](../assets/images/mlflow/baseline/mlflow_baseline_overview_1.png)\
+*Source: MLflow run.*
+
 The strategy had higher return and Sharpe than the benchmark, a similar
 maximum drawdown, and higher volatility. Portfolio total turnover was 62.57
 and average turnover was 0.01; total cost was 0.06 in the units logged by
@@ -82,9 +91,29 @@ on the next unseen year. Selected parameters changed between folds (for
 example, lookback from 126 to 378 days and holding count (top_n) from 3 to 5),
 suggesting the parameters are not stable.
 
-![Baseline equity curve](../assets/equity_curve.png)
+![Parameter sweep Sharpe heatmap](../assets/images/mlflow/sweep/mlflow_sweep_sharpe_heatmap.png)\
+*Sharpe ratios across the parameter sweep.*
 
-![Baseline drawdown](../assets/drawdown.png)
+![Parameter sweep overview](../assets/images/mlflow/sweep/mlflow_sweep_overview.png)\
+*Parameter sweep overview in MLflow.*
+
+![Walk-forward overview](../assets/images/mlflow/walkforward/mlflow_wf_overview.png)\
+*Walk-forward overview in MLflow.*
+
+![Walk-forward selected parameters](../assets/images/mlflow/walkforward/mlflow_wf_selected_params.png)\
+*Parameters selected across walk-forward folds.*
+
+![Walk-forward fold results 1](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_1.png)\
+*Walk-forward fold results, part 1.*
+
+![Walk-forward fold results 2](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_2.png)\
+*Walk-forward fold results, part 2.*
+
+![Walk-forward fold results 3](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_3.png)\
+*Walk-forward fold results, part 3.*
+
+![Walk-forward fold results 4](../assets/images/mlflow/walkforward/mlflow_wf_fold_results_4.png)\
+*Walk-forward fold results, part 4.*
 
 Please read [Limitations](#limitations) before interpreting these numbers.
 
