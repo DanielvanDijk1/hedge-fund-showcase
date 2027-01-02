@@ -3,8 +3,7 @@
 The tool is a pipeline of six stages. Each stage reads the output of the one
 before it and writes its own artefacts, so a run can be inspected afterwards.
 Stages are started by hand; nothing runs on a schedule and nothing submits
-orders automatically. This is a personal learning and research project with a
-paper-trading account only. Not financial advice.
+orders automatically.
 
 ![Prefect flows overview](../assets/images/prefect/prefect_flows_overview.png)
 
@@ -21,7 +20,7 @@ flowchart LR
 
 ## 1. Data
 
-Daily prices for a small, fixed development universe of US large-cap stocks are downloaded from a public market-data source and saved in their raw
+Daily prices for a universe of 10 US large-cap stocks and the S&P500 index (^GSPC) are downloaded from Yahoo.Finance and saved in their raw
 form. They are then reshaped into one row per symbol per day and run through a
 set of quality checks (required columns, duplicates, sensible open/high/low/close
 relationships, missing closes). Only a dataset whose latest validation run
@@ -32,7 +31,7 @@ recorded with a fingerprint of the file it checked.
 ## 2. Signals
 
 The strategy reads adjusted closing prices from the warehouse and computes a
-cross-sectional momentum score for every symbol: roughly the return over the
+cross-sectional momentum score for every symbol: the return over the
 past twelve months, skipping the most recent month. Scores are calculated on
 the last trading day of each month, and the symbols are ranked. Research runs
 pin an exact copy of the price data they used (identified by a hash) so the same
@@ -48,16 +47,9 @@ rules has to be introduced as a new version.
 
 ## 4. Backtest
 
-The backtest starts in cash and simulates trading at the next session's
-adjusted open after each month-end signal. Returns are measured open-to-open,
-holdings drift between rebalances, and turnover is measured against the drifted
-holdings. Missing prices for a held asset are treated as an error rather than
-filled in. Results are compared with a broad US equity benchmark and written to
-a fresh, uniquely named run folder together with a run manifest (configuration
-hash, dataset hash, code revision, environment details). There are also
-walk-forward and parameter-sweep experiments that select parameters on earlier
-data and evaluate them on later, non-overlapping windows, plus a rule-based
-scorecard that labels a candidate as kill, refine or promote.
+The backtest starts in cash and simulates trading at the next session’s adjusted open after each month-end signal. Returns are measured open-to-open, holdings drift between rebalances, and turnover is measured against those drifted holdings. Missing prices for a held asset trigger an error rather than being filled in. Results are compared with the S&P 500 price index (^GSPC), which excludes dividends, and saved to a new, uniquely named run folder. Each run includes a manifest recording the configuration hash, dataset hash, code revision and environment details to support reproducibility.
+
+Alongside the baseline backtest, a parameter sweep compares combinations of momentum lookback, skip period and portfolio size within a historical research window to explore sensitivity to these choices. A separate walk-forward experiment selects parameters using only earlier data, then evaluates them on the following year’s non-overlapping test window. This process repeats with an expanding training history, keeping in-sample parameter selection separate from out-of-sample evaluation. A rule-based scorecard assesses the research evidence and labels each candidate as “kill”, “refine” or “promote” to guide further review—not to authorise trading automatically.
 
 ## 5. Paper execution
 

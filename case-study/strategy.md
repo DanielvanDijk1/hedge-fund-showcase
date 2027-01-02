@@ -2,16 +2,21 @@
 
 This page describes the single strategy currently implemented. It is a
 deliberately simple baseline chosen to test the infrastructure, not an attempt
-at a finished investment product. This is a personal learning and research
-project. It does not manage money for anyone else and has only been run in a
-paper-trading account. 
+at a finished investment product. 
 
 ## The idea
 
 Cross-sectional momentum: assets that have done well over the past year tend,
 on average, to keep doing relatively well over the next month. The strategy
-ranks a small universe of US stocks on that signal once a month and
+ranks a universe of 10 US stocks on that signal once a month and
 holds the leaders.
+
+For the baseline, I chose a roughly one-year lookback (252 trading days), a
+one-month skip (21 trading days) and the top five stocks with equal weights.
+These are straightforward settings for testing the end-to-end infrastructure,
+not a claim that this combination is optimal. The parameter-sweep and
+walk-forward experiments below investigate alternative configurations
+separately.
 
 ## Signal
 
@@ -30,6 +35,12 @@ holds the leaders.
 - Trades are executed at the **next available session's open** after the
   signal date.
 - Long only, no leverage.
+
+For paper execution, the selected strategy configuration is captured in a
+frozen, versioned manifest that the paper-trading tools must match exactly; any
+change to its rules requires a new version. Separate research experiments may
+test alternative configurations, but their results do not automatically change
+the paper-trading manifest or authorise trades.
 
 ## How the backtest is accounted for
 
@@ -52,9 +63,10 @@ The benchmark is the S&P 500 price index (^GSPC), which excludes dividends.
 
 ## Results
 
-The full-history baseline used fixed 12-1 momentum settings (top five, equal
-weight, monthly rebalance) over 2010-01-04 to 2026-10-08, compared with an
-S&P500 price index (^GSPC). These are hypothetical research simulations.
+The full-history baseline used 12-1 momentum settings (top five, equal weight,
+monthly rebalance), held fixed throughout the baseline backtest, over
+2010-01-04 to 2026-10-08, compared with an S&P500 price index (^GSPC). These
+are hypothetical research simulations.
 
 | Metric | Strategy | Benchmark |
 |---|---:|---:|
@@ -114,16 +126,20 @@ Daily positions for the baseline run. Full file: [positions.csv](../assets/Artif
 
 <!-- ARTIFACT:positions:end -->
 
-**Parameter sweep and walk-forward.** The baseline parameters were fixed in
-advance. A separate in-sample sweep tested 80 combinations of lookback,
-skip and holding count over 2010–2020; candidate Sharpe ratios ranged roughly
-from 1.0 to 1.24, and the best combination is not presented as the strategy's
-performance. The out-of-sample check used 12 annual folds, from 2015 through
-2026 (a partial year ending 2026-10-08): each fold selected among the same 80
-candidates using an expanding training window from 2010-01-04, then evaluated
-on the next unseen year. Selected parameters changed between folds (for
-example, lookback from 126 to 378 days and holding count (top_n) from 3 to 5),
-suggesting the parameters are not stable.
+## Parameter sweep
+
+A separate in-sample sweep tested 80 combinations of lookback, skip and holding
+count over the 2010–2020 in-sample research window; candidate Sharpe ratios
+ranged roughly from 1.0 to 1.24, and the best combination is not presented as
+the strategy's performance.
+
+Ranked by in-sample Sharpe ratio, the strongest tested combination used a
+126-trading-day lookback, a 10-trading-day skip and the top seven holdings. It
+achieved a Sharpe ratio of 1.24, an annualised return of 25.20% and a maximum
+drawdown of −29.57% over the 2010–2020 research window. These results point to
+126/10/7 as the leading joint configuration under this ranking, not proof that
+each setting is independently optimal or that the combination will perform best
+out of sample.
 
 ![Parameter sweep Sharpe heatmap](../assets/Artifacts/Sweep/Redacted/sharpe_by_parameter.png)
 
@@ -158,6 +174,15 @@ Full file: [sweep_results.csv](../assets/Artifacts/Sweep/Redacted/sweep_results.
 
 *Parameter sweep overview in MLflow.*
 
+## Walk-forward optimisation
+
+The out-of-sample check used 12 annual folds, from 2015 through 2026 (a partial
+year ending 2026-10-08): each fold selected among the same 80 candidates using
+an expanding training window from 2010-01-04, then held that selection fixed
+while it was evaluated on the next unseen year. Selected parameters changed
+between folds (for example, lookback from 126 to 378 days and holding count
+(top_n) from 3 to 5), suggesting the parameters are not stable.
+
 ![Walk-forward overview](../assets/images/mlflow/walkforward/mlflow_wf_overview.png)
 
 *Walk-forward overview in MLflow.*
@@ -190,6 +215,14 @@ Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/se
 | wf_2026 | 2010-01-04 | 2025-12-31 | 2026-01-01 | 2026-10-08 |
 
 **Selected parameters and training scores**
+
+Parameters are selected by maximising a composite training score:
+
+```text
+Score = 10 × Sharpe + 0.25 × annualised return (%) − 0.05 × |maximum drawdown (%)|
+```
+
+Higher scores are preferred. Sharpe rewards return relative to volatility, annualised return adds a reward for growth, and the absolute maximum drawdown subtracts a penalty for the largest peak-to-trough loss. Return and drawdown are entered in percentage points (28.70 for a 28.70% return, not 0.2870). Selection uses training data only; the chosen parameters are then held fixed throughout the following test window. Table values are rounded, so the displayed components may not reproduce the score exactly.
 
 | Fold | Lookback days | Skip days | Top N | Train score | Train Sharpe | Train annual return % | Train max drawdown % |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -268,10 +301,8 @@ Please read [Limitations](#limitations) before interpreting these numbers.
 
 ## Limitations
 
-Please read these before reading any results.
-
 - **Small development universe.** The strategy currently runs on a fixed list
-  of ten large US stocks. This is an infrastructure test, not a
+  of 10 large US stocks. This is an infrastructure test, not a
   representative investable universe.
 - **Survivorship bias.** The universe is today's list of symbols, not the
   historical membership of an index. Companies that failed or were removed are

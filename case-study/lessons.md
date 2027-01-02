@@ -17,7 +17,7 @@ two runs disagree, I can see exactly which input changed. A pinned snapshot
 also means that later edits to the warehouse cannot silently alter an old
 result.
 
-## 2. A result you cannot locate is not a result
+## 2. Keep runs separate and distinguish complete from interrupted outputs
 
 Outputs go into a fresh, uniquely named folder per run, and the tooling refuses
 to overwrite an existing destination. The run manifest has an explicit status:
@@ -37,7 +37,7 @@ only, candidates are scored on the same shared dates starting from cash, and
 the documentation is explicit that results do not authorise tuning against the
 final test window.
 
-## 4. Fail closed, and make the dangerous step deliberately awkward
+## 4. Ensure human approval for dangerous steps
 
 The execution path defaults to a dry run that never contacts the broker. A real
 paper submission needs an explicit confirmation flag *and* an environment
@@ -68,3 +68,39 @@ generate, validate, submit, reconcile and monitor a rebalance without a
 mistake? — rather than as a measure of returns. Testing the process thoroughly
 before any real money would be involved was the whole reason to build the
 tooling, and it remains a personal research project with no live trading.
+
+## 7. Use consistent selection criteria
+
+The current project chooses and ranks configurations in three different ways:
+
+- The baseline portfolio configuration (252-day lookback, 21-day skip, top five
+  stocks with equal weights) uses straightforward settings chosen to test the
+  infrastructure. It was not selected by maximising a research metric.
+- The published parameter-sweep table ranks configurations by in-sample Sharpe.
+- Walk-forward reselection uses a
+  [composite training score](strategy.md#walk-forward-optimisation).
+
+These are distinct choices, but their different objectives make the results
+harder to compare directly.
+
+For future strategies, I intend to use one explicitly documented composite
+score to select a portfolio configuration, rank parameter-sweep candidates and
+reselect parameters in walk-forward training windows. Here, choosing a
+portfolio configuration means settings such as the holding count. The
+stock-level momentum ranking stays as it is; an aggregate performance score
+does not replace it.
+
+- Define the score, its coefficients and the selection procedure before
+  evaluating the relevant test windows.
+- Select configurations using only the permitted research or training data, not
+  the subsequent test results.
+- Keep the selected configuration fixed within each test window, and keep the
+  separate frozen-manifest requirements for paper execution.
+- For each of the three decisions, show the total score and all three
+  components: Sharpe ratio, annualised return (%) and maximum drawdown (%).
+  Label whether the figures are training, validation or test results.
+
+Showing the components exposes trade-offs that a single score can hide. The
+weights express research preferences: one consistent score improves
+comparability, but does not prove that the weights or the selected
+configuration are optimal.

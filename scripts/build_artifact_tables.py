@@ -23,6 +23,14 @@ SWEEP = ARTIFACTS / "Sweep" / "Redacted"
 WALKFORWARD = ARTIFACTS / "Walkforward" / "Redacted"
 
 TRADING_DAYS = 252
+TRAINING_SCORE_EXPLANATION = """\
+Parameters are selected by maximising a composite training score:
+
+```text
+Score = 10 × Sharpe + 0.25 × annualised return (%) − 0.05 × |maximum drawdown (%)|
+```
+
+Higher scores are preferred. Sharpe rewards return relative to volatility, annualised return adds a reward for growth, and the absolute maximum drawdown subtracts a penalty for the largest peak-to-trough loss. Return and drawdown are entered in percentage points (28.70 for a 28.70% return, not 0.2870). Selection uses training data only; the chosen parameters are then held fixed throughout the following test window. Table values are rounded, so the displayed components may not reproduce the score exactly."""
 FORBIDDEN_COLUMNS = {"config_hash", "child_run_id", "run_id", "manifest_hash", "execution_status"}
 INTEGER_COLUMNS = {"lookback_days", "skip_days", "top_n"}
 DATE_COLUMNS = {"date", "train_start", "train_end", "test_start", "test_end"}
@@ -137,7 +145,13 @@ def fold_results_block(folds):
         ),
         ("Turnover and cost", ["avg_daily_turnover", "total_turnover", "total_cost"]),
     ]
-    parts = [f"**{title}**\n\n{table(folds, ['label', *columns])}" for title, columns in sections]
+    notes = {"Selected parameters and training scores": TRAINING_SCORE_EXPLANATION}
+    parts = [
+        "\n\n".join(filter(None, [
+            f"**{title}**", notes.get(title), table(folds, ["label", *columns]),
+        ]))
+        for title, columns in sections
+    ]
     last = folds[-1]
     parts.append(
         f"The {last['label']} fold is a partial year, with a test window ending "
