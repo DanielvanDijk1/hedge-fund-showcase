@@ -2,11 +2,18 @@ title: "Personal Quant Investments Tool: Case Study"
 description: >-
   A personal learning project: a systematic momentum strategy, from data
   ingestion through backtesting to paper trading and monitoring.
+url: "https://danielvandijk1.github.io"
+baseurl: "/hedge-fund-showcase"
 theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-relative-links
+  # Enabled by default on GitHub Pages; listed so other builds behave the same.
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
 relative_links:
   enabled: true
   collections: false

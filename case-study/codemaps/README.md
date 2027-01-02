@@ -1,3 +1,7 @@
+---
+title: Code maps
+---
+
 # Code maps
 
 - [00. Big picture](00-big-picture.md) — A quick end-to-end view of the system and its safeguards.
