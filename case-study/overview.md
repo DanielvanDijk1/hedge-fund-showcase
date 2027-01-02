@@ -14,13 +14,13 @@ Future projects will add profitable trading strategies to the platform, as well 
 
 The platform connects six stages:
 
-1. Data validation — check historical prices before making them available for research.
+1. Data pipeline — ingest historical market prices, standardise their format and validate their quality before making them available for research.
 
 2. Signal generation — rank stocks using momentum calculated from historical prices.
 
-3. Portfolio construction — turn those rankings into target holdings.
+3. Portfolio construction — turn those rankings into target holdings using the strategy’s selection and weighting rules.
 
-4. Backtesting and evaluation — simulate trades, account for costs and test alternative strategy settings.
+4. Backtesting and evaluation — simulate trades and transaction costs, explore alternative settings through parameter sweeps, and evaluate parameter selections on later data through walk-forward testing.
 
 5. Paper execution — validate proposed orders against the approved strategy and risk limits before submission.
 
