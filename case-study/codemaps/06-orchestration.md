@@ -2,10 +2,12 @@
 
 This phase shows the conceptual handoffs between data preparation, a monthly paper dry run, manual submission, reconciliation and research review. Several workflows are started explicitly; the paper-submission step is manual rather than a Prefect flow, and the arrows do not mean one step starts the next automatically.
 
-![Prefect data pipeline runs](../../assets/images/prefect/prefect_data_pipeline_runs.png)\
+![Prefect data pipeline runs](../../assets/images/prefect/prefect_data_pipeline_runs.png)
+
 *Includes one failed run, kept deliberately.*
 
-![Prefect run tasks](../../assets/images/prefect/prefect_run_tasks.png)\
+![Prefect run tasks](../../assets/images/prefect/prefect_run_tasks.png)
+
 *Tasks in a Prefect run.*
 
 ```mermaid

@@ -28,6 +28,39 @@ INTEGER_COLUMNS = {"lookback_days", "skip_days", "top_n"}
 DATE_COLUMNS = {"date", "train_start", "train_end", "test_start", "test_end"}
 TEXT_COLUMNS = {"label", "Series"}
 
+# Columns not listed here (dates in weight changes, tickers, Series) keep their own name.
+HEADERS = {
+    "date": "Date",
+    "label": "Fold",
+    "train_start": "Train start",
+    "train_end": "Train end",
+    "test_start": "Test start",
+    "test_end": "Test end",
+    "lookback_days": "Lookback days",
+    "skip_days": "Skip days",
+    "top_n": "Top N",
+    "train_score": "Train score",
+    "train_sharpe_ratio": "Train Sharpe",
+    "train_annualized_return_pct": "Train annual return %",
+    "train_max_drawdown_pct": "Train max drawdown %",
+    "avg_daily_turnover": "Avg daily turnover",
+    "total_turnover": "Total turnover",
+    "total_cost": "Total cost",
+    "turnover": "Turnover",
+    "cost": "Cost",
+}
+METRIC_HEADERS = {
+    "total_return_pct": "total return %",
+    "annualized_return_pct": "annual return %",
+    "annualized_volatility_pct": "volatility %",
+    "sharpe_ratio": "Sharpe",
+    "max_drawdown_pct": "max drawdown %",
+}
+for metric, short in METRIC_HEADERS.items():
+    HEADERS[metric] = short[0].upper() + short[1:]
+    HEADERS[f"strategy_{metric}"] = HEADERS[f"test_strategy_{metric}"] = f"Strategy {short}"
+    HEADERS[f"test_benchmark_{metric}"] = f"Benchmark {short}"
+
 SENSITIVE = [
     re.compile(r"[A-Za-z]:[\\/]|\\\\|file:|(^|\s)~?/[\w.-]+/"),  # local paths
     re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{12,}\b", re.I),  # hashes
@@ -76,7 +109,7 @@ def table(rows, columns):
     if forbidden:
         raise ValueError(f"Forbidden columns requested: {sorted(forbidden)}")
     lines = [
-        "| " + " | ".join(columns) + " |",
+        "| " + " | ".join(HEADERS.get(c, c) for c in columns) + " |",
         "|" + "|".join("---:" if is_numeric(c) else "---" for c in columns) + "|",
     ]
     lines += ["| " + " | ".join(format_cell(c, row[c]) for c in columns) + " |" for row in rows]
@@ -203,7 +236,16 @@ def evaluation_returns_block(folds):
         f"The strategy's annualised test return beat the benchmark's in {wins} of "
         f"{len(folds)} folds (including the partial year)."
     )
-    return f"{intro}\n\n{table(stats, list(stats[0]))}\n\n{summary}\n\n{full_file(path)}"
+    concentrated = sum(int(float(f["top_n"])) == 3 for f in folds)
+    concentration = (
+        f"The walk-forward selected top_n = 3 in {concentrated} of {len(folds)} folds, a more "
+        "concentrated portfolio than the top-five baseline, which explains its higher return "
+        "and larger maximum drawdown; the out-of-sample period covers "
+        f"{to_iso(rows[0]['date'])[:4]} to {to_iso(rows[-1]['date'])[:4]} only."
+    )
+    return "\n\n".join(
+        [intro, table(stats, list(stats[0])), concentration, summary, full_file(path)]
+    )
 
 
 def replace_block(text, name, body):

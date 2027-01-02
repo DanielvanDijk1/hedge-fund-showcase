@@ -2,7 +2,8 @@
 
 This phase uses retained price inputs to run strategy research, backtests and parameter studies. It keeps run details and outputs so results can be inspected later, and tests parameter choices on earlier data before evaluating later periods.
 
-![Baseline MLflow run details](../../assets/images/mlflow/baseline/mlflow_baseline_overview_2.png)\
+![Baseline MLflow run details](../../assets/images/mlflow/baseline/mlflow_baseline_overview_2.png)
+
 *Baseline research run in MLflow.*
 
 ```mermaid

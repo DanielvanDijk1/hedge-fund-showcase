@@ -48,8 +48,7 @@ holds the leaders.
 
 ## Benchmark
 
-A total-return proxy for the S&P 500, using the adjusted close of the
-S&P 500 price index (^GSPC).
+The benchmark is the S&P 500 price index (^GSPC), which excludes dividends.
 
 ## Results
 
@@ -65,13 +64,16 @@ S&P500 price index (^GSPC). These are hypothetical research simulations.
 | Max drawdown | -32.16% | -32.24% |
 | Total return | 3194.52% | 596.64% |
 
-![Baseline equity curve](../assets/Artifacts/Baseline/Redacted/equity_curve.png)\
+![Baseline equity curve](../assets/Artifacts/Baseline/Redacted/equity_curve.png)
+
 *Baseline strategy equity curves.*
 
-![Baseline drawdown](../assets/Artifacts/Baseline/Redacted/drawdown.png)\
+![Baseline drawdown](../assets/Artifacts/Baseline/Redacted/drawdown.png)
+
 *Baseline strategy drawdowns.*
 
-![Baseline MLflow run overview](../assets/images/mlflow/baseline/mlflow_baseline_overview_1.png)\
+![Baseline MLflow run overview](../assets/images/mlflow/baseline/mlflow_baseline_overview_1.png)
+
 *Source: MLflow run.*
 
 The strategy had higher return and Sharpe than the benchmark, a similar
@@ -84,7 +86,7 @@ rebalance turnover.
 
 First 15 of 114 rows of weight changes. These are changes in target weights (as fractions of the portfolio), not executed trades.
 
-| date | AAPL | MSFT | NVDA | AMZN | GOOGL | META | JPM | XOM | JNJ | UNH | turnover | cost |
+| Date | AAPL | MSFT | NVDA | AMZN | GOOGL | META | JPM | XOM | JNJ | UNH | Turnover | Cost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2011-02-01 | 0.20 | 0.00 | 0.00 | 0.20 | 0.20 | 0.00 | 0.00 | 0.20 | 0.00 | 0.20 | 1.00 | 0.00 |
 | 2011-03-01 | 0.00 | 0.00 | 0.20 | 0.00 | -0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.41 | 0.00 |
@@ -123,17 +125,19 @@ on the next unseen year. Selected parameters changed between folds (for
 example, lookback from 126 to 378 days and holding count (top_n) from 3 to 5),
 suggesting the parameters are not stable.
 
-![Parameter sweep Sharpe heatmap](../assets/Artifacts/Sweep/Redacted/sharpe_by_parameter.png)\
+![Parameter sweep Sharpe heatmap](../assets/Artifacts/Sweep/Redacted/sharpe_by_parameter.png)
+
 *Sharpe ratios across the parameter sweep.*
 
-![Parameter sweep drawdown heatmap](../assets/Artifacts/Sweep/Redacted/drawdown_by_parameter.png)\
+![Parameter sweep drawdown heatmap](../assets/Artifacts/Sweep/Redacted/drawdown_by_parameter.png)
+
 *Maximum drawdowns across the parameter sweep.*
 
 <!-- ARTIFACT:sweep_results:start -->
 
 The ten highest Sharpe ratios of 80 combinations are in-sample results (2010 to 2020), not out-of-sample performance.
 
-| lookback_days | skip_days | top_n | strategy_annualized_return_pct | strategy_sharpe_ratio | strategy_max_drawdown_pct | total_turnover | total_cost |
+| Lookback days | Skip days | Top N | Strategy annual return % | Strategy Sharpe | Strategy max drawdown % | Total turnover | Total cost |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 126 | 10 | 7 | 25.20 | 1.24 | -29.57 | 34.13 | 0.03 |
 | 189 | 5 | 3 | 31.18 | 1.23 | -30.74 | 59.01 | 0.06 |
@@ -150,10 +154,12 @@ Full file: [sweep_results.csv](../assets/Artifacts/Sweep/Redacted/sweep_results.
 
 <!-- ARTIFACT:sweep_results:end -->
 
-![Parameter sweep overview](../assets/images/mlflow/sweep/mlflow_sweep_overview.png)\
+![Parameter sweep overview](../assets/images/mlflow/sweep/mlflow_sweep_overview.png)
+
 *Parameter sweep overview in MLflow.*
 
-![Walk-forward overview](../assets/images/mlflow/walkforward/mlflow_wf_overview.png)\
+![Walk-forward overview](../assets/images/mlflow/walkforward/mlflow_wf_overview.png)
+
 *Walk-forward overview in MLflow.*
 
 <!-- ARTIFACT:selected_parameters:start -->
@@ -168,7 +174,7 @@ Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/se
 
 **Fold windows**
 
-| label | train_start | train_end | test_start | test_end |
+| Fold | Train start | Train end | Test start | Test end |
 |---|---|---|---|---|
 | wf_2015 | 2010-01-04 | 2014-12-31 | 2015-01-01 | 2015-12-31 |
 | wf_2016 | 2010-01-04 | 2015-12-31 | 2016-01-01 | 2016-12-31 |
@@ -185,7 +191,7 @@ Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/se
 
 **Selected parameters and training scores**
 
-| label | lookback_days | skip_days | top_n | train_score | train_sharpe_ratio | train_annualized_return_pct | train_max_drawdown_pct |
+| Fold | Lookback days | Skip days | Top N | Train score | Train Sharpe | Train annual return % | Train max drawdown % |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | wf_2015 | 189 | 21 | 5 | 21.67 | 1.50 | 28.70 | -9.51 |
 | wf_2016 | 252 | 10 | 3 | 23.06 | 1.46 | 37.20 | -17.44 |
@@ -202,7 +208,7 @@ Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/se
 
 **Out-of-sample results**
 
-| label | test_strategy_total_return_pct | test_strategy_annualized_return_pct | test_strategy_annualized_volatility_pct | test_strategy_sharpe_ratio | test_strategy_max_drawdown_pct | test_benchmark_total_return_pct | test_benchmark_annualized_return_pct | test_benchmark_annualized_volatility_pct | test_benchmark_sharpe_ratio | test_benchmark_max_drawdown_pct |
+| Fold | Strategy total return % | Strategy annual return % | Strategy volatility % | Strategy Sharpe | Strategy max drawdown % | Benchmark total return % | Benchmark annual return % | Benchmark volatility % | Benchmark Sharpe | Benchmark max drawdown % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | wf_2015 | 28.45 | 28.65 | 24.03 | 1.16 | -16.75 | 0.08 | 0.08 | 14.53 | 0.08 | -12.09 |
 | wf_2016 | 58.56 | 59.42 | 23.61 | 2.07 | -20.12 | 10.47 | 10.60 | 11.81 | 0.90 | -10.05 |
@@ -219,7 +225,7 @@ Full file: [selected_parameters.csv](../assets/Artifacts/Walkforward/Redacted/se
 
 **Turnover and cost**
 
-| label | avg_daily_turnover | total_turnover | total_cost |
+| Fold | Avg daily turnover | Total turnover | Total cost |
 |---|---:|---:|---:|
 | wf_2015 | 0.02 | 5.28 | 0.01 |
 | wf_2016 | 0.03 | 7.93 | 0.01 |
@@ -244,10 +250,12 @@ Full file: [fold_results.csv](../assets/Artifacts/Walkforward/Redacted/fold_resu
 
 Combined out-of-sample daily returns, 2015-01-02 to 2026-10-08 (2959 trading days; 252 days per year, risk-free rate 0%).
 
-| Series | annualized_return_pct | annualized_volatility_pct | sharpe_ratio | max_drawdown_pct |
+| Series | Annual return % | Volatility % | Sharpe | Max drawdown % |
 |---|---:|---:|---:|---:|
 | Strategy (net) | 35.60 | 27.15 | 1.26 | -35.92 |
 | Benchmark | 12.09 | 15.48 | 0.81 | -32.24 |
+
+The walk-forward selected top_n = 3 in 11 of 12 folds, a more concentrated portfolio than the top-five baseline, which explains its higher return and larger maximum drawdown; the out-of-sample period covers 2015 to 2026 only.
 
 The strategy's annualised test return beat the benchmark's in 11 of 12 folds (including the partial year).
 
@@ -268,6 +276,8 @@ Please read these before reading any results.
 - **Survivorship bias.** The universe is today's list of symbols, not the
   historical membership of an index. Companies that failed or were removed are
   not included, which flatters results.
+- **Price-index benchmark.** The benchmark excludes dividends and therefore
+  understates the market's return.
 - **No cash buffer.** The baseline is always fully invested with no rebalance
   band, so every month-end change in the ranking produces trades.
 - **Paper trading only.** Execution has only been exercised against a broker's

@@ -1,0 +1,16 @@
+title: "Personal Quant Investments Tool: Case Study"
+description: >-
+  A personal learning project: a systematic momentum strategy, from data
+  ingestion through backtesting to paper trading and monitoring.
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+exclude:
+  - scripts/
+  - drafts/
+  - originals/

@@ -1,0 +1,31 @@
+---
+---
+
+@import "minima";
+
+// The title is long, so the navigation gets its own line below it.
+.site-title {
+  float: none;
+}
+
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  padding-bottom: 8px;
+  line-height: 2;
+
+  .page-link {
+    margin: 0;
+  }
+}
+
+.page-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.page-content td[style*="right"] {
+  white-space: nowrap;
+}
