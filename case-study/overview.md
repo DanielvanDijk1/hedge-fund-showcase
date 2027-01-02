@@ -2,11 +2,13 @@
 
 ## What it is
 
-This project builds the infrastructure behind a quantitative trading platform: a system that turns market data into testable investment decisions, then carries those decisions through to paper trading and monitoring.
+This project builds the infrastructure behind a quantitative trading platform: a system that turns real-time market data into reliable, backtested investment decisions, and then carries those decisions through to paper trading and monitoring.
 
 The priority is making the process reliable. Is the data clean? Could the strategy have made each decision using only information available at the time? Do the results hold up beyond the data used to choose its settings? Can the same experiment be reproduced?
 
 A momentum strategy runs through the platform as a working example. The main contribution is the infrastructure around it: data checks, realistic backtest accounting, structured research experiments and safeguards between research and execution.
+
+Future projects will add profitable trading strategies to the platform, as well as the capability to trade with real capital. The momentum strategy, in this phase, is used to build the infrastructure rather than to make profits.
 
 ## From data to trading decisions
 
@@ -34,6 +36,8 @@ Each stage saves records that make its inputs, decisions and outputs inspectable
 - [Code maps](codemaps/README.html) — a closer look at the components behind each stage.
 
 ## Tech stack
+
+With this project, I have expanded my proficiency in the following technologies:
 
 - Python with pandas and PyArrow for data handling
 - DuckDB and Parquet files as a local research warehouse; SQLite for the
