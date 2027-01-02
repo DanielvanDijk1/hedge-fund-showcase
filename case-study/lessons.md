@@ -84,23 +84,5 @@ These are distinct choices, but their different objectives make the results
 harder to compare directly.
 
 For future strategies, I intend to use one explicitly documented composite
-score to select a portfolio configuration, rank parameter-sweep candidates and
-reselect parameters in walk-forward training windows. Here, choosing a
-portfolio configuration means settings such as the holding count. The
-stock-level momentum ranking stays as it is; an aggregate performance score
-does not replace it.
-
-- Define the score, its coefficients and the selection procedure before
-  evaluating the relevant test windows.
-- Select configurations using only the permitted research or training data, not
-  the subsequent test results.
-- Keep the selected configuration fixed within each test window, and keep the
-  separate frozen-manifest requirements for paper execution.
-- For each of the three decisions, show the total score and all three
-  components: Sharpe ratio, annualised return (%) and maximum drawdown (%).
-  Label whether the figures are training, validation or test results.
-
-Showing the components exposes trade-offs that a single score can hide. The
-weights express research preferences: one consistent score improves
-comparability, but does not prove that the weights or the selected
-configuration are optimal.
+score (such as the one used in this project's walkforward) to select a portfolio configuration, rank parameter-sweep candidates and
+reselect parameters in walk-forward training windows.
